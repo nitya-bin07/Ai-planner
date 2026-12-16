@@ -20,6 +20,7 @@ export const snapshotSchema = z.object({
     mood: z.record(date,z.number().int().min(1).max(5)).optional(),
     energy: z.record(date,z.number().int().min(1).max(5)).optional(),
     sleep: z.record(date,z.number().min(0).max(24)).optional(),
+    visionYears:z.array(z.object({year:z.number().int().min(1900).max(9999),word:z.string().max(100),reflection:z.string().max(2000),balance:z.array(z.number().int().min(0).max(10)).length(6).optional()})).max(50).refine(a=>new Set(a.map(v=>v.year)).size===a.length).optional(),
     balance: z.array(z.number().int().min(0).max(10)).length(6).optional(),
     vision: z.array(z.object({id, name:title, year:z.number().int().min(1900).max(9999),
       done:z.boolean(), image:z.string().max(40000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).optional()

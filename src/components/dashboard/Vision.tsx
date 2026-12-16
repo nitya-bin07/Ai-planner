@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {usePlanner} from '../../hooks/usePlanner';
 import Card from '../ui/Card';
 
-async function thumbnail(file:File){
+export async function thumbnail(file:File){
   const bitmap=await createImageBitmap(file);
   const canvas=document.createElement('canvas');
   canvas.width=300;canvas.height=200;
