@@ -1,4 +1,5 @@
 'use client';
+import ChapterArt from './ChapterArt';
 import {useEffect,useState} from 'react';
 import Sidebar from '../layout/Sidebar';
 import ThemePicker from '../ui/ThemePicker';
@@ -17,7 +18,7 @@ export default function GoalStudio({initialDate}:{initialDate:string}){
  function change(id:string,fn:(g:Goal)=>Goal){if(ready)setState(p=>({...p,life:{...p.life,goalItems:p.life?.goalItems?.map(g=>g.id===id?fn(g):g)}}))}
  const visible=goals.filter(g=>(filter==='All'||goalStatus(g,today)===filter)&&(category==='All'||g.category===category));
  return <><Sidebar/><main className="studio goal-studio">
- <header><div className="intro"><div><small>✦ INTENTIONS INTO ACTION</small><h1>Make dreams <em>real.</em></h1><p>Give each ambition a direction and a next step.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div></header>
+ <header className="cinematic-chapter"><ChapterArt chapter={'goals'}/><div className="intro"><div><small>✦ INTENTIONS INTO ACTION</small><h1>Make dreams <em>real.</em></h1><p>Give each ambition a direction and a next step.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div></header>
  {([['Active goals',goals.length-achieved-overdue],['Achieved',achieved],['Overdue',overdue]] as const).map(([label,n])=><section key={label} className="glass goal-stat"><small>{label}</small><strong>{n}</strong></section>)}
  <section className="glass goal-full"><h2>Start a new goal</h2><form onSubmit={e=>{e.preventDefault();if(!ready)return;const form=e.currentTarget,d=new FormData(form),name=String(d.get('name')).trim();if(!name)return;const goal:Goal={id:crypto.randomUUID(),name,category:String(d.get('category')) as Goal['category'],deadline:String(d.get('deadline')??''),mode,target:mode==='number'?Number(d.get('target')):1,value:0,unit:mode==='number'?String(d.get('unit')).trim():'',steps:[]};setState(p=>{const list=p.life?.goalItems??[];return list.length>=50?p:{...p,life:{...p.life,goalItems:[...list,goal]}}});form.reset();M('steps')}}>
  <input name="name" aria-label="Goal name" required maxLength={200} placeholder="What do you want to achieve?"/><select name="category" aria-label="Goal category">{categories.map(c=><option key={c}>{c}</option>)}</select><label>Deadline <input name="deadline" type="date"/></label><select aria-label="Progress type" value={mode} onChange={e=>M(e.target.value as Goal['mode'])}><option value="steps">Milestones</option><option value="number">Numerical target</option></select>{mode==='number'&&<><input name="target" aria-label="Target amount" type="number" min=".01" max="1000000000000" step="any" required placeholder="Target"/><input name="unit" aria-label="Unit" maxLength={30} placeholder="₹, books, kg…"/></>}<button disabled={!ready||goals.length>=50}>Create goal</button></form>{goals.length>=50&&<p>50-goal limit reached.</p>}</section>

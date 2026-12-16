@@ -1,4 +1,5 @@
 'use client';
+import ChapterArt from './ChapterArt';
 import {useEffect,useState} from 'react';
 import Sidebar from '../layout/Sidebar';
 import ThemePicker from '../ui/ThemePicker';
@@ -36,7 +37,7 @@ export default function HabitStudio({initialDate}:{initialDate:string}){
  const id=crypto.randomUUID();setState(p=>({...p,habits:[...p.habits,{id,name:name.trim(),days:[]}],life:{...p.life,habitMetrics:[...p.life?.habitMetrics??[],{id,target,unit:unit.trim()||'times',start:today,values:{}}]}}));N('');G(1);U('times')}
  function move(n:number){if(range==='Day'||range==='Week')D(shift(day,n*(range==='Week'?7:1)));else {const d=new Date(day+'T12:00:00Z');d.setUTCDate(1);if(range==='Month')d.setUTCMonth(d.getUTCMonth()+n);else d.setUTCFullYear(d.getUTCFullYear()+n);D(d.toISOString().slice(0,10))}}
  return <><Sidebar/><main className="studio habit-studio">
- <header><div className="intro"><div><small>YOUR DAILY RITUALS</small><h1>Small steps, <em>every day.</em></h1><p>Build consistency, not perfection.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div></header>
+ <header className="cinematic-chapter"><ChapterArt chapter={'habits'}/><div className="intro"><div><small>YOUR DAILY RITUALS</small><h1>Small steps, <em>every day.</em></h1><p>Build consistency, not perfection.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div></header>
  <section className="glass habit-stat"><small>Period consistency</small><strong>{total?ratio(done,total)+'%':'—'}</strong><p>{done} of {total} eligible checks</p></section>
  <section className="glass habit-stat"><small>Best streak</small><strong>{best} <em>days</em></strong><p>Across all habits</p></section>
  <section className="glass habit-stat"><small>Today</small><strong>{habits.filter(h=>h.days.includes(today)).length} / {habits.length}</strong><p>Daily goals reached</p></section>

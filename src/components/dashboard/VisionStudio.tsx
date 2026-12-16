@@ -1,4 +1,5 @@
 'use client';
+import ChapterArt from './ChapterArt';
 import {useEffect,useState} from 'react';
 import {usePlanner} from '../../hooks/usePlanner';
 import {dateKey} from '../../types/planner';
@@ -24,7 +25,7 @@ export default function VisionStudio({initialDate}:{initialDate:string}){
  function update(patch:Partial<Omit<Year,'year'>>){if(!ready)return;set(p=>{const list=p.life?.visionYears??[],old=list.find(v=>v.year===year);if(!old&&list.length>=50)return p;return {...p,life:{...p.life,visionYears:[...list.filter(v=>v.year!==year),{year,word:'',reflection:'',...old,...patch}],...(year===current&&patch.balance?{balance:patch.balance}:{})}}})}
  function choose(y:number){Y(Math.max(1900,Math.min(9999,y)));Q(null);E('')}
  return <><Sidebar/><main className="studio vision-studio">
- <header><div className="intro"><div><small>✦ THE BIG PICTURE</small><h1>My year, <em>my vision.</em></h1><p>A space for the life you are building.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div>
+ <header className="cinematic-chapter"><ChapterArt chapter={'vision'}/><div className="intro"><div><small>✦ THE BIG PICTURE</small><h1>My year, <em>my vision.</em></h1><p>A space for the life you are building.</p></div><div className="tools"><button onClick={()=>A(!theme)}>◈ Theme</button>{theme&&<ThemePicker/>}</div></div>
  <div className="vision-banner"><div><small>YOUR CHAPTER</small><strong>{year}</strong><label>Word of the year<input disabled={!ready} placeholder="Growth, courage, balance…" maxLength={100} value={entry?.word??''} onChange={e=>update({word:e.target.value})}/></label></div><div className="vision-nav"><button aria-label="Previous year" onClick={()=>choose(year-1)}>‹</button><button onClick={()=>choose(current)}>This year</button><button aria-label="Next year" onClick={()=>choose(year+1)}>›</button></div></div></header>
  {([['Tasks completed',stats.tasks],['Habit check-ins',stats.habits],['Completed task hours',Math.round(stats.minutes/60*10)/10],['Pages read',stats.reading],['Active days',stats.active],['Vision goals achieved',stats.achieved+' / '+stats.goals]] as const).map(([label,value])=><section className="glass vision-stat" key={label}><small>{label}</small><strong>{value}</strong></section>)}
  <section className="glass vision-chart"><h2>Your year in motion</h2><p>Completed tasks and habit check-ins by month</p><div className="vision-bars">{stats.months.map((m,i)=><div key={i} title={m.tasks+' tasks · '+m.habits+' habits'}><div className="vision-bar-track"><i style={{height:(m.tasks+m.habits)/max*100+'%'}}><b style={{height:(m.tasks?m.tasks/(m.tasks+m.habits)*100:0)+'%'}}/></i></div><small>{'JFMAMJJASOND'[i]}</small></div>)}</div><p>■ Tasks · <span style={{color:'var(--accent2)'}}>■ Habits</span></p></section>

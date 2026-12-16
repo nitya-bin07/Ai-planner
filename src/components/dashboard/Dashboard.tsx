@@ -1,4 +1,5 @@
-'use client'; import {Insights,CheckIn,offset,streak} from './Insights';
+'use client';
+import ChapterArt from './ChapterArt'; import {Insights,CheckIn,offset,streak} from './Insights';
 import Calendar from './Calendar';
 import {repeatDates} from '../../lib/schedule';
 import Vision from './Vision';
@@ -9,7 +10,7 @@ const monday=offset(date,-((selected.getDay()+6)%7));
 const quotes=['I can take this week one day at a time.','I make room for what matters.','I can start small and keep going.','I choose my own pace.','I can change the plan when I need to.','I notice how far I’ve come.','Rest belongs in my plan.'];
 return <WorkspaceContext.Provider value={{view,hidden,custom}}><Sidebar/>
 <main className={'studio '+(view==='today'?'home':'workspace-page')}>
-<header>
+<header className="cinematic-chapter"><ChapterArt chapter={view}/>
 <div className="intro">
 <div><small>{selected.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</small>
 <h1>{view==='today'?<>{s.life?.profile?.name?<>Hello, <em>{s.life.profile.name}</em></>:<>My <em>overview</em></>}</>:view==='analytics'?'Insights':view.charAt(0).toUpperCase()+view.slice(1)}</h1></div>
