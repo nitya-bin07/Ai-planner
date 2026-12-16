@@ -36,7 +36,7 @@ export async function GET() {
         habits: habits.map(h => ({ id: h.id, name: h.name, days: h.days.map(d => d.date) })),
         water: Object.fromEntries(wellness.map(w => [w.date, w.water])),
         reading: Object.fromEntries(wellness.map(w => [w.date, w.reading])),
-        notes: profile.notes, goals: profile.goals, theme: profile.theme, hiddenWidgets: profile.hiddenWidgets,
+        life: profile.life ?? undefined, notes: profile.notes, goals: profile.goals, theme: profile.theme, hiddenWidgets: profile.hiddenWidgets,
       };
       return { revision: profile.revision, snapshot, updatedAt: profile.updatedAt.toISOString() };
     }, { isolationLevel: 'RepeatableRead' });
@@ -81,7 +81,7 @@ export async function PUT(request: Request) {
       const changed = await tx.plannerProfile.updateMany({
         where: { userId: user.id, revision },
         data: { revision: { increment: 1 }, notes: snapshot.notes, goals: snapshot.goals,
-          theme: snapshot.theme, hiddenWidgets: snapshot.hiddenWidgets },
+          ...(snapshot.life ? { life: snapshot.life } : {}), theme: snapshot.theme, hiddenWidgets: snapshot.hiddenWidgets },
       });
       if (changed.count !== 1) throw new Conflict();
       await tx.task.deleteMany({ where: { userId: user.id } });

@@ -13,6 +13,15 @@ export const snapshotSchema = z.object({
   reading: dayCounts,
   notes: z.string().max(50000),
   goals: z.string().max(50000),
+  life: z.object({
+    mood: z.record(date,z.number().int().min(1).max(5)).optional(),
+    energy: z.record(date,z.number().int().min(1).max(5)).optional(),
+    sleep: z.record(date,z.number().min(0).max(24)).optional(),
+    balance: z.array(z.number().int().min(0).max(10)).length(6).optional(),
+    vision: z.array(z.object({id, name:title, year:z.number().int().min(1900).max(9999),
+      done:z.boolean(), image:z.string().max(40000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).optional()
+    })).max(8).refine(unique).optional(),
+  }).optional(),
   theme: z.enum(['lavender','midnight','forest','rose','mono','paper']),
   hiddenWidgets: z.array(z.string().max(100)).max(20),
 });

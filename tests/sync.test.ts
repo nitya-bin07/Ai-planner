@@ -57,3 +57,12 @@ test('automatic writes require an account owner as well as a revision', () => {
   assert.equal(syncSaveSchema.safeParse({revision:0,snapshot:emptySnapshot}).success, false);
   assert.equal(syncSaveSchema.safeParse({owner:'google:123',revision:0,snapshot:emptySnapshot}).success, true);
 });
+
+test('wellness and vision changes trigger sync and validate on import',()=>{
+  const life={sleep:{'2026-12-16':7.5},balance:[1,2,3,4,5,6],vision:[{id:'g',name:'Learn',year:2027,done:false}]};
+  const snapshot={...emptySnapshot,life};
+  assert.equal(sameSnapshot(snapshot,emptySnapshot),false);
+  assert.equal(sameSnapshot(snapshot,{...snapshot,life:{...life,balance:[1,2,3,4,5,7]}}),false);
+  assert.deepEqual(syncSaveSchema.parse({revision:1,owner,snapshot}).snapshot,snapshot);
+  assert.equal(syncSaveSchema.safeParse({revision:1,owner,snapshot:{...snapshot,life:{mood:{'2026-12-16':6}}}}).success,false);
+});

@@ -1,0 +1,1 @@
+ALTER TABLE "PlannerProfile" ADD COLUMN IF NOT EXISTS "life" JSONB;

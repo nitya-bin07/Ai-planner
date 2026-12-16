@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SyncIndicator from '../cloud/SyncIndicator';
-const links = [['◉','Today','/'],['▦','Planner','/planner'],['✳','Habits','/habits'],['♡','Wellness','/wellness'],['▤','Notes','/notes'],['◎','Goals','/goals'],['⇄','Cloud','/sync']];
+const links = [['◉','Today','/'],['▦','Planner','/planner'],['✳','Habits','/habits'],['♡','Wellness','/wellness'],['▤','Notes','/notes'],['◎','Goals','/goals'],['◫','Insights','/analytics'],['◇','Vision','/vision'],['⇄','Cloud','/sync']];
 export default function Sidebar() {
   const path = usePathname();
   return <aside><strong>✦ dayline.</strong><small className="nav-label">WORKSPACE</small>
