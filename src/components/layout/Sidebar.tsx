@@ -1,15 +1,12 @@
 'use client';
+import {useEffect,useState} from 'react';
 import {usePlanner} from '../../hooks/usePlanner';
 import Device from './Device';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import {usePathname} from 'next/navigation';
 import SyncIndicator from '../cloud/SyncIndicator';
-const links = [['◉','Today','/today'],['▦','Planner','/planner'],['✳','Habits','/habits'],['♡','Wellness','/wellness'],['▤','Notes','/notes'],['✎','Journal','/journal'],['◎','Goals','/goals'],['◫','Insights','/analytics'],['◇','Vision','/vision'],['✦','Life Wrapped','/wrapped'],['⇄','Cloud','/sync']];
-export default function Sidebar() {
-  const path = usePathname();
-  const name=usePlanner().state.life?.profile?.name||'My space';
-  return <aside><strong><a href="/welcome">✦ dayline.</a></strong><small className="nav-label">WORKSPACE</small>
-    <nav>{links.map(([icon,label,href])=><Link key={href} href={href} aria-current={path===href?'page':undefined}><span aria-hidden="true">{icon}</span>{label}</Link>)}</nav>
-    <div className="sidebar-bottom"><Device/><SyncIndicator/><div className="sidebar-foot"><div className="avatar">{name.slice(0,1).toUpperCase()}</div><div>{name}<small>Personal workspace</small></div></div></div>
-  </aside>;
-}
+const links=[['Today','/today','M3 10 12 3l9 7v10h-6v-7H9v7H3Z'],['Planner','/planner','M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4'],['Habits','/habits','M4 12l5 5L20 6'],['Journal','/journal','M5 3h14v18H5z M9 7h6 M9 11h6 M9 15h4'],['Wellness','/wellness','M12 20 4 12C-1 5 8 1 12 8c4-7 13-3 8 4Z'],['Notes','/notes','M5 3h14v14l-4 4H5z M9 8h6 M9 12h6'],['Goals','/goals','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],['Insights','/analytics','M4 20V4 M4 20h17 M8 16v-5 M13 16V6 M18 16v-8'],['Vision','/vision','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'],['Life Wrapped','/wrapped','M4 4h16v16H4z M8 12l3 3 5-6'],['Cloud','/sync','M6 18h12a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0-1 10']];
+function Glyph({d}:{d:string}){return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>}
+export default function Sidebar(){const path=usePathname(),name=usePlanner().state.life?.profile?.name||'My space';const [open,O]=useState(false);useEffect(()=>{O(false)},[path]);useEffect(()=>{function escape(e:KeyboardEvent){if(e.key==='Escape')O(false)}window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape)},[]);
+function navLink([label,href,d]:string[]){return <Link key={href} href={href} aria-current={path===href?'page':undefined} onClick={()=>O(false)}><Glyph d={d}/><span>{label}</span></Link>}
+return <aside className="experience-sidebar" data-open={open}><div className="experience-brand"><Link href="/welcome">✦ <em>dayline.</em></Link><small>YOUR LIFE, IN RHYTHM.</small></div><nav className="experience-desktop" aria-label="Workspace">{links.map(navLink)}</nav><div className="experience-drawer" id="workspace-menu" hidden={!open}><nav aria-label="All workspaces">{links.map(navLink)}</nav></div><div className="sidebar-bottom"><Device/><SyncIndicator/><div className="sidebar-foot"><div className="avatar">{name.slice(0,1).toUpperCase()}</div><div>{name}<small>Personal workspace</small></div></div></div><nav className="experience-mobile" aria-label="Quick navigation">{links.slice(0,4).map(navLink)}<button aria-expanded={open} aria-controls="workspace-menu" onClick={()=>O(!open)}><Glyph d="M5 7h14 M5 12h14 M5 17h14"/><span>{open?'Close':'More'}</span></button></nav></aside>}

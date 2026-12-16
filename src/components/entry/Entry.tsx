@@ -12,6 +12,7 @@ export default function Entry({setup=false}:{setup?:boolean}){
   const [theme,T]=useState<Theme>('lavender'),[name,N]=useState(''),[goal,G]=useState('');
   const [habits,H]=useState<string[]>([]),[task,Q]=useState(''),[time,D]=useState('09:00');
   const [error,E]=useState(''),[busy,B]=useState(false),[callback,C]=useState(false);
+  const [step,J]=useState(0);
   const [redeeming]=useState(()=>typeof window!=='undefined'&&/^#(signup|reset)=/.test(location.hash));
   useEffect(()=>{
     const params=new URLSearchParams(location.search);
@@ -58,16 +59,16 @@ export default function Entry({setup=false}:{setup?:boolean}){
       <h1>{waiting||existing?'Opening Dayline…':'Sign-in incomplete'}</h1>
       {!waiting&&!existing&&<><button className="dl-cta" onClick={refresh}>Check again</button><a className="dl-guest" href="/login">Back to sign in</a></>}
     </section>:<section className="dl-panel dl-setup">
-      <small>Personalise your planner</small>
+      <small>YOUR FIRST CHAPTER · {step+1} / 3</small><div className="setup-progress">{[0,1,2].map(i=><i key={i} data-active={i<=step}/>)}</div>
       <h1>Make it <em>yours.</em></h1>
-      <form onSubmit={e=>{e.preventDefault();finish(false)}}>
+      <form onSubmit={e=>{e.preventDefault();if(step<2)J(step+1);else finish(false)}}><div className="setup-step" key={step}>{step===0&&<>
         <label>Preferred name<input maxLength={40} value={name} onChange={e=>N(e.target.value)} placeholder="What should we call you?"/></label>
         <label>One goal to work towards<input value={goal} maxLength={200} onChange={e=>G(e.target.value)} placeholder="Learn a new language"/></label>
-        <div className="dl-first"><label>Today’s priority<input value={task} onChange={e=>Q(e.target.value)} maxLength={200} placeholder="First 30-minute task"/></label>
+        </>}{step===1&&<><div className="dl-first"><label>Today’s priority<input value={task} onChange={e=>Q(e.target.value)} maxLength={200} placeholder="First 30-minute task"/></label>
         <label>Start time<input type="time" value={time} onChange={e=>D(e.target.value)}/></label></div>
         <fieldset><legend>Daily habits</legend><div className="dl-options">{suggestions.map(h=><button key={h} type="button" aria-pressed={habits.includes(h)} onClick={()=>H(habits.includes(h)?habits.filter(x=>x!==h):[...habits,h])}>{habits.includes(h)?'✓ ':'+ '}{h}</button>)}</div></fieldset>
-        <fieldset><legend>Theme</legend><Palette value={theme} change={T}/></fieldset>
-        <button className="dl-cta" disabled={busy}>Open my planner →</button>
+        </>}{step===2&&<fieldset><legend>Theme</legend><Palette value={theme} change={T}/></fieldset>}</div>
+        <button className="dl-cta" disabled={busy}>{step===2?'Open my planner →':'Continue →'}</button>{step>0&&<button type="button" className="dl-skip" onClick={()=>J(step-1)}>← Back</button>}
         <button className="dl-skip" type="button" disabled={busy} onClick={()=>finish(true)}>Skip setup</button>
       </form>
     </section>}

@@ -1,0 +1,1 @@
+import Wrapped from '../../components/dashboard/Wrapped';import {dateKey} from '../../types/planner';export default function WrappedPage(){return <Wrapped initialDate={dateKey()}/>}
