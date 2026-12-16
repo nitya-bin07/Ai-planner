@@ -41,7 +41,7 @@ export function useOfflineStatus(){
       if(!sw.controller)return;
       const channel=new MessageChannel();
       channel.port1.onmessage=e=>{
-        report(e.data?'Ready offline · all 15 pages':'Reconnect to refresh offline access.');
+        report(e.data?'Ready offline · all 16 pages':'Reconnect to refresh offline access.');
         channel.port1.close();
       };
       sw.controller.postMessage('dayline-check',[channel.port2]);

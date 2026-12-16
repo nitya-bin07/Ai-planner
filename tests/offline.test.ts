@@ -6,7 +6,7 @@ import {snapshotSchema} from '../src/lib/snapshot.ts';
 import {freshWorkspace,reconcile} from '../src/lib/sync.ts';
 
 const base=process.env.DAYLINE_TEST_ORIGIN||'https://dayline.test';
-const paths=['/','/planner','/notes','/goals','/sync','/today','/welcome','/login','/onboarding','/wellness','/analytics','/habits','/vision','/journal','/wrapped'];
+const paths=['/','/planner','/notes','/goals','/sync','/today','/welcome','/login','/onboarding','/wellness','/analytics','/habits','/vision','/journal','/wrapped','/wheel'];
 function simulate(fail=false){
   const events:Record<string,(e:any)=>void>={};
   const entries=new Map<string,Response>();

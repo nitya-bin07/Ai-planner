@@ -52,7 +52,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
       <p>Plan your day, build habits and see your progress<br className="dl-break"/> in one calm space of your own.</p>
       <a className="dl-cta" href={start}>{existing?'Open my planner':'Get started'} <span>→</span></a>
     </div>
-    <div className="opening-replay-wrap"><button className="opening-replay" onClick={()=>I(true)}>↻ Replay introduction</button></div>
+    <div className="opening-replay-wrap">{existing&&<a className="opening-replay" href="/wheel">Explore life wheel ↗</a>}<button className="opening-replay" onClick={()=>I(true)}>↻ Replay introduction</button></div>
     <Preview/>
     <section id="themes" className="dl-section"><small>01 &nbsp; / &nbsp; Appearance</small>
       <h2>Find your <em>colour.</em></h2>

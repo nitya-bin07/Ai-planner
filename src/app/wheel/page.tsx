@@ -1,0 +1,1 @@
+import LifeWheel from '../../components/dashboard/LifeWheel';export default function WheelPage(){return <LifeWheel/>}
