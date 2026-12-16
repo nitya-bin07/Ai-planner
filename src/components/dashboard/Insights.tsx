@@ -49,7 +49,7 @@ export function Insights({day}:{day:string}){
       <button className="switch" onClick={()=>show(!edit)}>{edit?'Done':'Rate areas'}</button>
       {edit?areas.map((a,i)=><label className="rating" key={a}>{a}<input type="range" min="0" max="10" value={values[i]} onChange={e=>{
         const balance=values.slice();balance[i]=Number(e.target.value);
-        set(p=>({...p,life:{...p.life,balance}}))
+        set(p=>{const year=new Date().getFullYear(),list=p.life?.visionYears??[],old=list.find(v=>v.year===year);return {...p,life:{...p.life,balance,visionYears:old?list.map(v=>v.year===year?{...v,balance}:v):list.length<50?[...list,{year,word:'',reflection:'',balance}]:list}}})
       }}/>{values[i]}</label>):
       <svg viewBox="0 0 290 240" role="img" aria-label={areas.map((a,i)=>a+' '+values[i]+' of 10').join(', ')}>
         {areas.map((a,i)=>{

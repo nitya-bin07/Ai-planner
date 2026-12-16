@@ -21,7 +21,8 @@ export default function MotionLayer(){
  window.setTimeout(()=>{pending.current=false},1500);
  }document.addEventListener('click',navigate,true);return()=>document.removeEventListener('click',navigate,true)},[path,router]);
  useEffect(()=>{function celebrate(e:Event){const detail=(e as CustomEvent<{text?:string}>).detail;N({text:detail?.text||'A little progress today.',id:++sequence.current});if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>N(null),2200);if(haptic&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'vibrate' in navigator)try{navigator.vibrate(12)}catch{}}
- window.addEventListener('dayline-achievement',celebrate);return()=>{window.removeEventListener('dayline-achievement',celebrate);if(timer.current)clearTimeout(timer.current)}},[haptic]);
+ window.addEventListener('dayline-achievement',celebrate);return()=>{window.removeEventListener('dayline-achievement',celebrate);}},[haptic]);
+ useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[]);
  function toggle(){const v=!haptic;H(v);try{localStorage.setItem('dayline-haptic',v?'1':'0')}catch{}}
  return <>{workspaces.has(path)&&<div className="motion-settings"><button type="button" aria-pressed={haptic} onClick={toggle}>Haptics {haptic?'on':'off'}</button></div>}<div className="motion-announcement" role="status" aria-live="polite">{notice&&<div className="motion-celebration" key={notice.id}><span className="motion-spark" aria-hidden="true">✦</span><span>{notice.text}</span><button aria-label="Dismiss celebration" onClick={()=>N(null)}>×</button><div className="motion-confetti" aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i} style={{transform:'rotate('+i*36+'deg)'}}/>)}</div></div>}</div></>
 }

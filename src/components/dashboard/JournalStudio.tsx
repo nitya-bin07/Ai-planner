@@ -24,9 +24,7 @@ export default function JournalStudio({initialDate}:{initialDate:string}){
  const history=journalSearch(list,query,month);
  function change(patch:Partial<Omit<JournalEntry,'day'>>,key=day){
  if(!ready||key>today)return;
- const next=updateJournal(list,key,patch);
- if(!next){E('Journal storage limit reached. Export older entries before removing them.');return}
- E('');set(p=>{const updated=updateJournal(p.life?.journal??[],key,patch);return updated?{...p,life:{...p.life,journal:updated}}:p})
+ let rejected=false;set(p=>{const updated=updateJournal(p.life?.journal??[],key,patch);if(!updated){rejected=true;return p}return {...p,life:{...p.life,journal:updated}}});E(rejected?'Journal storage limit reached. Export older entries before removing them.':'')
  }
  function choose(d:string){if(d&&d<=today){D(d);E('')}}
  function exportJournal(){const blob=new Blob([JSON.stringify(list,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dayline-journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}

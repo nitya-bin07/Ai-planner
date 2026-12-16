@@ -5,7 +5,7 @@ import Sidebar from '../layout/Sidebar';
 import ThemePicker from '../ui/ThemePicker';
 import {usePlanner} from '../../hooks/usePlanner';
 import {dateKey} from '../../types/planner';
-import {shift,span,streakStats,ratio,loggedValue} from '../../lib/habits';
+import {shift,span,streakStats,ratio,loggedValue,setHabitValue} from '../../lib/habits';
 
 const presets=[['Exercise','1','session'],['Read','10','pages'],['Drink water','8','glasses'],['Study','60','minutes'],['Vitamins','1','dose']];
 export default function HabitStudio({initialDate}:{initialDate:string}){
@@ -26,12 +26,7 @@ export default function HabitStudio({initialDate}:{initialDate:string}){
  const best=Math.max(0,...habits.map(h=>streakStats(h.days,today).best));
  function log(id:string,d:string,value:number){
   if(!ready||d>today)return;
-  setState(p=>{const h=p.habits.find(h=>h.id===id);if(!h)return p;
-   const list=p.life?.habitMetrics??[],m=list.find(m=>m.id===id)??{id,target:1,unit:'times',start:d,values:{}};
-   const v=Math.max(0,Math.min(100000,Math.round(value)));
-   const updated={...m,values:{...m.values,[d]:v}};
-   return {...p,habits:p.habits.map(x=>x.id===id?{...x,days:v>=m.target?[...new Set([...x.days,d])]:x.days.filter(k=>k!==d)}:x),life:{...p.life,habitMetrics:[...list.filter(x=>x.id!==id),updated]}};
-  })
+  setState(p=>setHabitValue(p,id,d,value,today));
  }
  function add(){if(!ready||!name.trim()||habits.length>=100||!Number.isInteger(target)||target<1||target>100000)return;
  const id=crypto.randomUUID();setState(p=>({...p,habits:[...p.habits,{id,name:name.trim(),days:[]}],life:{...p.life,habitMetrics:[...p.life?.habitMetrics??[],{id,target,unit:unit.trim()||'times',start:today,values:{}}]}}));N('');G(1);U('times')}
