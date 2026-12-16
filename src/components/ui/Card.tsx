@@ -1,0 +1,1 @@
+export default function Card({title,children,id,className=''}:{title:string;children:React.ReactNode;id?:string;className?:string}){return <section id={id} className={'glass '+className}><h2>{title}</h2>{children}</section>}
