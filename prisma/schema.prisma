@@ -15,7 +15,7 @@ model User {
   profile PlannerProfile?
 }
 model Task {
-  id String @id @default(cuid())
+  id String
   userId String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   name String
@@ -25,21 +25,23 @@ model Task {
   done Boolean @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@id([userId, id])
   @@index([userId, date])
 }
 model Habit {
-  id String @id @default(cuid())
+  id String
   userId String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   name String
   days HabitCheck[]
-  @@index([userId])
+  @@id([userId, id])
 }
 model HabitCheck {
+  userId String
   habitId String
-  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  habit Habit @relation(fields: [userId, habitId], references: [userId, id], onDelete: Cascade)
   date String
-  @@id([habitId, date])
+  @@id([userId, habitId, date])
 }
 model Wellness {
   userId String
@@ -56,4 +58,7 @@ model PlannerProfile {
   goals String @default("")
   theme String @default("lavender")
   hiddenWidgets String[] @default([])
+  revision Int @default(0)
+  updatedAt DateTime @updatedAt
 }
+

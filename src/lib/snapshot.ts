@@ -1,0 +1,20 @@
+import { z } from 'zod';
+
+const date = z.iso.date();
+const id = z.string().min(1).max(100);
+const title = z.string().trim().min(1).max(200);
+const time = z.union([z.literal(''), z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)]);
+const unique = (items: { id: string }[]) => new Set(items.map(x => x.id)).size === items.length;
+const dayCounts = z.record(date, z.number().int().min(0).max(100000)).refine(x => Object.keys(x).length <= 4000);
+export const snapshotSchema = z.object({
+  tasks: z.array(z.object({ id, name: title, date, time, duration: z.number().int().min(5).max(720), done: z.boolean() })).max(3000).refine(unique),
+  habits: z.array(z.object({ id, name: title, days: z.array(date).max(4000).refine(x => new Set(x).size === x.length) })).max(100).refine(unique),
+  water: dayCounts,
+  reading: dayCounts,
+  notes: z.string().max(50000),
+  goals: z.string().max(50000),
+  theme: z.enum(['lavender','midnight','forest','rose','mono','paper']),
+  hiddenWidgets: z.array(z.string().max(100)).max(20),
+});
+export const saveSchema = z.object({ revision: z.number().int().min(0).max(2147483646), snapshot: snapshotSchema });
+export type Snapshot = z.infer<typeof snapshotSchema>;
