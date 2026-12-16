@@ -30,7 +30,7 @@ export function sameSnapshot(a: Snapshot, b: Snapshot): boolean {
   const sorted = (x: Record<string, number>) => Object.entries(x).sort(([a], [b]) => a.localeCompare(b));
   const canonical = (x: Snapshot) => JSON.stringify({
     life: x.life && [sorted(x.life.mood ?? {}), sorted(x.life.energy ?? {}), sorted(x.life.sleep ?? {}),
-      x.life.balance, x.life.vision?.map(v => [v.id,v.name,v.year,v.done,v.image])],
+      x.life.layout?.map(w=>[w.title,w.width]), x.life.balance, x.life.vision?.map(v => [v.id,v.name,v.year,v.done,v.image])],
     notes: x.notes, goals: x.goals, theme: x.theme,
     tasks: [...x.tasks].sort((a,b) => a.id.localeCompare(b.id)).map(t => [t.id,t.name,t.date,t.time,t.duration,t.done]),
     habits: [...x.habits].sort((a,b) => a.id.localeCompare(b.id)).map(h => [h.id,h.name,[...h.days].sort()]),

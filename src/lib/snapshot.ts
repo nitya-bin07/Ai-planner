@@ -14,6 +14,7 @@ export const snapshotSchema = z.object({
   notes: z.string().max(50000),
   goals: z.string().max(50000),
   life: z.object({
+    layout: z.array(z.object({title:z.string().max(60),width:z.union([z.literal(0),z.literal(4),z.literal(6),z.literal(12)])})).max(24).optional(),
     mood: z.record(date,z.number().int().min(1).max(5)).optional(),
     energy: z.record(date,z.number().int().min(1).max(5)).optional(),
     sleep: z.record(date,z.number().min(0).max(24)).optional(),
