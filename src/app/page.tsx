@@ -1,3 +1,2 @@
-import Dashboard from '../components/dashboard/Dashboard';
-import {dateKey} from '../types/planner';
-export default function Page(){return <Dashboard initialDate={dateKey()}/>}
+import Landing from '../components/entry/Landing';
+export default function Home(){return <Landing auto/>}

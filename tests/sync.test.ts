@@ -66,3 +66,12 @@ test('wellness and vision changes trigger sync and validate on import',()=>{
   assert.deepEqual(syncSaveSchema.parse({revision:1,owner,snapshot}).snapshot,snapshot);
   assert.equal(syncSaveSchema.safeParse({revision:1,owner,snapshot:{...snapshot,life:{mood:{'2026-12-16':6}}}}).success,false);
 });
+
+test('first-time setup distinguishes a skipped profile from a new guest and syncs the preferred name',()=>{
+  const skipped={...emptySnapshot,life:{profile:{name:''}}};
+  const personal={...emptySnapshot,life:{profile:{name:'Nitya'}}};
+  assert.equal(sameSnapshot(skipped,emptySnapshot),false);
+  assert.equal(sameSnapshot(personal,skipped),false);
+  assert.deepEqual(syncSaveSchema.parse({owner,revision:0,snapshot:personal}).snapshot,personal);
+  assert.equal(syncSaveSchema.safeParse({owner,revision:0,snapshot:{...emptySnapshot,life:{profile:{name:'x'.repeat(41)}}}}).success,false);
+});

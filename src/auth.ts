@@ -6,6 +6,7 @@ export const authConfigured = Boolean(
 );
 
 export const { handlers, auth } = NextAuth({
+  pages: {error:'/login'},
   providers: authConfigured ? [Google] : [],
   session: { strategy: 'jwt', maxAge: 7 * 24 * 60 * 60 },
   callbacks: {

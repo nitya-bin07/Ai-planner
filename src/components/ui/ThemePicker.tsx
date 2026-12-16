@@ -1,7 +1,7 @@
 'use client';
 import { usePlanner } from '../../hooks/usePlanner';
 import type { Snapshot } from '../../lib/snapshot';
-const themes: [Snapshot['theme'], string, string][] = [
+export const themes: [Snapshot['theme'], string, string][] = [
   ['lavender','Lavender','#bba3ed'],['midnight','Midnight','#8cbcff'],
   ['forest','Forest','#a5d5a5'],['rose','Rose','#ffc4e1'],
   ['mono','Mono','#bdbdbd'],['paper','Paper','#d4b99a'],

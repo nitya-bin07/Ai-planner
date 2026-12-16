@@ -35,7 +35,7 @@ export default function CloudSync() {
     if (pending && !confirm('There are changes waiting to sync. They will remain cached in this browser for this account. Sign out anyway?')) return;
     setSigning(true);
     pauseForSignOut();
-    try { await signOut({ redirectTo: '/sync' }); }
+    try { await signOut({ redirectTo: '/login' }); }
     catch { resume(); setSigning(false); setActionMessage('Could not sign out. Try again.'); }
   }
 

@@ -12,7 +12,7 @@ return <WorkspaceContext.Provider value={{view,hidden,custom}}><Sidebar/>
 <header>
 <div className="intro">
 <div><small>{selected.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</small>
-<h1>{view==='today'?<>My <em>overview</em></>:view==='analytics'?'Insights':view.charAt(0).toUpperCase()+view.slice(1)}</h1></div>
+<h1>{view==='today'?<>{s.life?.profile?.name?<>Hello, <em>{s.life.profile.name}</em></>:<>My <em>overview</em></>}</>:view==='analytics'?'Insights':view.charAt(0).toUpperCase()+view.slice(1)}</h1></div>
 <div className="tools"><button className="appearance" onClick={()=>A(!appearance)} aria-expanded={appearance}>◈ Theme</button>{appearance&&<ThemePicker/>}{view==="today"&&<><button type="button" onClick={()=>C(!custom)} aria-expanded={custom}>{custom?'Done':'Widgets'}</button>{custom&&<div className="widget-settings">{widgets.map(([title])=><label key={title}><input type="checkbox" checked={!hidden.includes(title)} onChange={()=>toggle(title)}/>{title}</label>)}<button onClick={()=>{setHidden([]);set(p=>({...p,life:{...p.life,layout:[]}}))}}>Reset layout</button></div>}</>}</div></div>
 {view==='today'&&<section className="affirm"><div><small>✦ DAILY AFFIRMATION</small><blockquote>{quotes[selected.getDay()]}</blockquote></div>
 <div className="kpis">{[['Tasks',completed+'/'+tasks.length],['Habits',s.habits.filter(h=>h.days.includes(date)).length+'/'+s.habits.length],['Water',(s.water[date]||0)+'/8'],['Sleep',(s.life?.sleep?.[date]??'—')+' h']].map(([label,value])=><div key={label}><b>{value}</b>{label}</div>)}</div></section>}
