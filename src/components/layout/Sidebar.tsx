@@ -4,7 +4,7 @@ import Device from './Device';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SyncIndicator from '../cloud/SyncIndicator';
-const links = [['◉','Today','/today'],['▦','Planner','/planner'],['✳','Habits','/habits'],['♡','Wellness','/wellness'],['▤','Notes','/notes'],['✎','Journal','/journal'],['◎','Goals','/goals'],['◫','Insights','/analytics'],['◇','Vision','/vision'],['⇄','Cloud','/sync']];
+const links = [['◉','Today','/today'],['▦','Planner','/planner'],['✳','Habits','/habits'],['♡','Wellness','/wellness'],['▤','Notes','/notes'],['✎','Journal','/journal'],['◎','Goals','/goals'],['◫','Insights','/analytics'],['◇','Vision','/vision'],['✦','Life Wrapped','/wrapped'],['⇄','Cloud','/sync']];
 export default function Sidebar() {
   const path = usePathname();
   const name=usePlanner().state.life?.profile?.name||'My space';
