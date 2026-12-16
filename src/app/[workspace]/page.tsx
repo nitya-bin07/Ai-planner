@@ -1,0 +1,1 @@
+import {notFound} from 'next/navigation';import Dashboard from '../../components/dashboard/Dashboard';export default async function Workspace({params}:{params:Promise<{workspace:string}>}){const {workspace}=await params;if(!['planner','habits','wellness','notes','goals'].includes(workspace))notFound();return <Dashboard view={workspace}/>}
