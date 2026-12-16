@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {goalProgress,goalStatus,type Goal} from '../src/lib/goals.ts';import {emptySnapshot,sameSnapshot} from '../src/lib/sync.ts';import {snapshotSchema} from '../src/lib/snapshot.ts';
+const g:Goal={id:'a',name:'Save',category:'Money',deadline:'2026-12-01',mode:'number',target:100,value:99.9,unit:'INR',steps:[]};
+test('numerical goals do not complete early and clamp at 100',()=>{assert.equal(goalStatus(g,'2026-12-17'),'Overdue');assert.equal(goalProgress({...g,value:120}),100);assert.equal(goalStatus({...g,value:100},'2026-12-17'),'Achieved')});
+test('milestone completion and empty steps',()=>{assert.equal(goalProgress({...g,mode:'steps'}),0);assert.equal(goalProgress({...g,mode:'steps',steps:[{id:'1',name:'Start',done:true},{id:'2',name:'Finish',done:false}]}),50)});
+test('goal records survive snapshot validation and trigger sync',()=>{const s={...emptySnapshot,life:{goalItems:[g]}};assert.deepEqual(snapshotSchema.parse(s),s);assert.equal(sameSnapshot(s,emptySnapshot),false)});
