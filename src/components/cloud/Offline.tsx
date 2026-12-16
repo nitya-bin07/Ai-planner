@@ -12,7 +12,7 @@ export function Offline(){
     // the saved public document instead when the network is down.
     function follow(e:MouseEvent){
       if(navigator.onLine||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-      const a=e.target instanceof Element?e.target.closest('a'):null;
+      const a=e.target instanceof Element?e.target.closest<Element>('a'):null;
       if(a&&(a instanceof HTMLAnchorElement||a instanceof SVGAElement)&&!a.hasAttribute('download')&&!a.getAttribute('target')){
         const href=a.getAttribute('href');if(!href)return;const url=new URL(href,location.href);if(url.origin!==location.origin||url.pathname.startsWith('/api/')||url.pathname===location.pathname&&url.hash)return;
         e.preventDefault();

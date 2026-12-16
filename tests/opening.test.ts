@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {morphPath} from '../src/lib/opening.ts';import {chapters,wedge} from '../src/lib/lifeWheel.ts';
+test('infinity and circle share identical path topology',()=>{const a=morphPath(0),b=morphPath(1);assert.equal(a.split('L').length,129);assert.equal(b.split('L').length,129);assert.notEqual(a,b);assert.match(b,/^M538.00 300.00/);assert.equal(morphPath(2),b);assert.equal(chapters.length,6);assert.equal(new Set(chapters.map(c=>c[1])).size,6);assert.ok(wedge(0).endsWith(' Z'))});

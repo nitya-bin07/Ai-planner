@@ -1,0 +1,3 @@
+export const chapters=[['Vision','/vision','✧','Imagine the life you want to build.'],['Today','/today','☀','Find your rhythm for today.'],['Habits','/habits','✓','Small actions, repeated with intention.'],['Goals','/goals','◎','Turn your ambitions into milestones.'],['To-do','/planner','≡','Make time for what matters.'],['Journal','/journal','✎','A quiet place for your thoughts.']] as const;
+export function point(a:number,r:number){return [300+Math.sin(a)*r,300-Math.cos(a)*r]}
+export function wedge(i:number){const a=i*Math.PI/3-Math.PI/6+.017,b=a+Math.PI/3-.034;const p=point(a,238),q=point(b,238),r=point(b,89),s=point(a,89);return 'M'+p.join(' ')+' A238 238 0 0 1 '+q.join(' ')+' L'+r.join(' ')+' A89 89 0 0 0 '+s.join(' ')+' Z'}

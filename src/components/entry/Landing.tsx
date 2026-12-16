@@ -34,7 +34,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
   const {existing,email,ready,status}=useEntry();
   const [theme,T]=useState<Theme>('lavender');
   const [intro,I]=useState(false);
-  useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v1'))return;sessionStorage.setItem('dayline-intro-v1','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
+  useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v2'))return;sessionStorage.setItem('dayline-intro-v2','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
   useEffect(()=>{
     if(!auto||!ready)return;
     if(existing||email||location.hash==='#goals'){
@@ -43,7 +43,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
   },[auto,ready,existing,email,status]);
   const start=existing?'/today':email?'/onboarding':'/login';
   return <div className="dl" data-sky={theme}>
-    <Sky/>{intro&&<Opening close={()=>I(false)}/>}
+    <Sky/>{intro&&<Opening close={()=>I(false)} start={start} existing={existing}/>}
     <div className="dl-top"><Brand/><div className="dl-links"><a href="#preview">Preview</a><a href="#themes">Themes</a><a href="#features">Features</a></div>
       <a className="dl-login" href={email?'/today':'/login'}>{email?'Dashboard':'Sign in'} ↗</a>
     </div>
