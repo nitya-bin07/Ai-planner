@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { ownerSchema, snapshotSchema, type Snapshot } from '../../lib/snapshot';
 import { acknowledge, emptySnapshot, freshWorkspace, reconcile, sameSnapshot, type CloudRecord, type Workspace } from '../../lib/sync';
-import type { Planner } from '../../types/planner';
+import {dateKey,type Planner} from '../../types/planner';
+import {achievement} from '../../lib/achievement';
 
 type Status = 'checking' | 'signed-out' | 'saving' | 'synced' | 'offline' | 'conflict' | 'error';
 type SyncContext = {
@@ -180,11 +181,13 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }, [commit, schedule]);
 
   const setState: Dispatch<SetStateAction<Planner>> = useCallback(action => {
+    const before=current.current.snapshot;
     mutate(old => {
       const { theme, hiddenWidgets, ...planner } = old;
       const next = typeof action === 'function' ? action(planner) : action;
       return { ...next, theme, hiddenWidgets };
     });
+    if(before!==current.current.snapshot){const text=achievement(before,current.current.snapshot,dateKey());if(text)window.dispatchEvent(new CustomEvent('dayline-achievement',{detail:{text}}));}
   }, [mutate]);
 
   const run = useCallback(async () => {
