@@ -1,6 +1,6 @@
 import { auth, authConfigured } from '../../../auth';
 import { db } from '../../../lib/db';
-import { saveSchema } from '../../../lib/snapshot';
+import { syncSaveSchema } from '../../../lib/snapshot';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -40,7 +40,7 @@ export async function GET() {
       };
       return { revision: profile.revision, snapshot, updatedAt: profile.updatedAt.toISOString() };
     }, { isolationLevel: 'RepeatableRead' });
-    return reply({ email: user.email, ...result });
+    return reply({ owner: user.id, email: user.email, ...result });
   } catch {
     return reply({ error: 'Cloud data could not be loaded. Check the deployment and database.' }, 503);
   }
@@ -70,9 +70,10 @@ export async function PUT(request: Request) {
     if (Buffer.byteLength(raw, 'utf8') > 1000000) return reply({ error: 'Snapshot is too large.' }, 413);
     let json: unknown;
     try { json = JSON.parse(raw); } catch { return reply({ error: 'Invalid JSON.' }, 400); }
-    const parsed = saveSchema.safeParse(json);
+    const parsed = syncSaveSchema.safeParse(json);
     if (!parsed.success) return reply({ error: 'Planner data is invalid or exceeds its limits.' }, 400);
-    const { revision, snapshot } = parsed.data;
+    const { owner, revision, snapshot } = parsed.data;
+    if (owner !== user.id) return reply({ error: 'Account changed. Refresh before saving.' }, 403);
     const result = await db.$transaction(async tx => {
       await tx.user.upsert({ where: { id: user.id }, create: { id: user.id, email: user.email }, update: { email: user.email } });
       await tx.plannerProfile.upsert({ where: { userId: user.id }, create: { userId: user.id }, update: {} });
@@ -97,7 +98,7 @@ export async function PUT(request: Request) {
       const profile = await tx.plannerProfile.findUniqueOrThrow({ where: { userId: user.id } });
       return { revision: profile.revision, updatedAt: profile.updatedAt.toISOString() };
     }, { timeout: 15000 });
-    return reply({ email: user.email, snapshot, ...result });
+    return reply({ owner: user.id, email: user.email, snapshot, ...result });
   } catch (error) {
     if (error instanceof Conflict) return reply({ error: 'Another device updated the cloud. Refresh the backup before saving.' }, 409);
     return reply({ error: 'Cloud save failed. Your browser data was not changed.' }, 503);

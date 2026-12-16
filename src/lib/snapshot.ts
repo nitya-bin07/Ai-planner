@@ -17,4 +17,5 @@ export const snapshotSchema = z.object({
   hiddenWidgets: z.array(z.string().max(100)).max(20),
 });
 export const saveSchema = z.object({ revision: z.number().int().min(0).max(2147483646), snapshot: snapshotSchema });
+export const syncSaveSchema = saveSchema.extend({ owner: z.string().startsWith('google:').max(256) });
 export type Snapshot = z.infer<typeof snapshotSchema>;
