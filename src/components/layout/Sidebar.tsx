@@ -1,0 +1,1 @@
+export default function Sidebar(){return <aside><strong>✦ dayline.</strong><nav>{[['Today','overview'],['Planner','planner'],['Habits','habits'],['Wellness','wellness'],['Notes','notes'],['Goals','goals']].map(([label,id])=><a key={id} href={'#'+id}>{label}</a>)}</nav></aside>}
