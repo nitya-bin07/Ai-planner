@@ -14,6 +14,7 @@ export const snapshotSchema = z.object({
   notes: z.string().max(50000),
   goals: z.string().max(50000),
   life: z.object({
+    habitMetrics:z.array(z.object({id, target:z.number().int().min(1).max(100000), unit:z.string().max(30), start:date, values:dayCounts})).max(100).refine(unique).optional(),
     profile:z.object({name:z.string().trim().max(40)}).optional(),
     layout: z.array(z.object({title:z.string().max(60),width:z.union([z.literal(0),z.literal(4),z.literal(6),z.literal(12)])})).max(24).optional(),
     mood: z.record(date,z.number().int().min(1).max(5)).optional(),

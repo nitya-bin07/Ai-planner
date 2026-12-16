@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './studio.css';
 import './entry.css';
+import './habits.css';
 export const metadata: Metadata = { title: 'Dayline', icons:{apple:'/icons/180',icon:'/icons/192'}, description: 'Your personal life dashboard' };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en" suppressHydrationWarning><body><PlannerProvider><Offline/> {children}</PlannerProvider></body></html>;
