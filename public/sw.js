@@ -1,6 +1,6 @@
 // Only public, credential-free documents and their versioned assets belong here.
 // Planner data is stored separately by PlannerProvider, scoped to the account.
-const routes = ['/', '/planner', '/habits', '/wellness', '/notes', '/goals', '/analytics', '/vision', '/sync', '/today', '/login', '/onboarding', '/welcome'];
+const routes = ['/', '/planner', '/habits', '/wellness', '/notes', '/goals', '/analytics', '/vision', '/sync', '/today', '/login', '/onboarding', '/welcome', '/journal'];
 const extras = ['/manifest.webmanifest', '/icons/192', '/icons/512', '/icons/180'];
 const prefix = 'dayline-shell-v1-';
 const cacheName = prefix + (new URL(self.location.href).searchParams.get('build') || 'local');
