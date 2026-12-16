@@ -32,3 +32,30 @@ main{grid-template-columns:repeat(12,minmax(0,1fr));max-width:1600px;margin-left
 .conflict-card{border-color:var(--accent)}
 @media(max-width:700px){.sidebar-bottom{margin-top:0;gap:0}.sync-indicator{padding:3px 10px;font-size:10px}.sidebar-bottom .sidebar-foot{display:none}}
 @media(prefers-reduced-motion:reduce){.sync-dot{animation:none!important}}
+
+
+/* Dayline studio: theme-specific materials and responsive dashboard polish */
+:root{--surface:color-mix(in srgb,var(--panel) 72%,transparent);--shine:color-mix(in srgb,var(--accent) 13%,transparent)}
+body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-attachment:fixed}
+main{gap:18px;padding:32px;max-width:1800px}
+aside{backdrop-filter:blur(24px);box-shadow:0 18px 60px #0003}
+header h1{font-weight:650;letter-spacing:-.055em}header small{font-size:10px;text-transform:uppercase}
+.glass{border-radius:24px;padding:24px;background:radial-gradient(ellipse at 100% 0%,var(--shine),transparent 65%),linear-gradient(150deg,var(--surface),var(--card));box-shadow:inset 0 1px 0 var(--edge),0 12px 32px #0002;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:studio-enter .45s ease both}
+.glass:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--edge),0 16px 36px #0003}
+.glass h2{font-size:14px;letter-spacing:.015em;font-weight:650}.metric{font-size:clamp(32px,4vw,56px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rhythm,.focus-card,.ritual-card{min-height:210px}.ring{width:132px;height:132px;box-shadow:0 0 32px var(--shine)}.ring span{width:112px;height:112px;font-variant-numeric:tabular-nums}
+button{transition:filter .2s,transform .2s}button:not(:disabled):hover{filter:brightness(1.1)}button:not(:disabled):active{transform:scale(.96)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input,textarea,select{border-radius:12px}nav a{transition:background .2s,transform .2s}nav a:hover{transform:translateX(2px)}
+.water{width:86px;height:122px;box-shadow:inset 8px 0 12px #ffffff18,0 10px 36px #6d9eea33}.water div{transition:height .65s cubic-bezier(.2,.8,.2,1)}
+.heatmap button{transition:background .25s,transform .2s}.heatmap button:hover{transform:scale(1.15)}
+:root[data-theme=midnight]{--base:#080f20;--panel:#152747;--glow:#315ac477;--glow2:#176b9b55;--accent:#8ccaff;--accent2:#a5a4ff}
+:root[data-theme=forest]{--base:#0c1a14;--panel:#203c2c;--glow:#568e5a66;--glow2:#a0a04c33;--accent:#b8dda2;--accent2:#d7c98e}
+:root[data-theme=rose]{--base:#351322;--panel:#642b47;--glow:#e66d9c77;--glow2:#a9558b55;--accent:#ffc4df;--accent2:#e9a5bd}
+:root[data-theme=mono]{--base:#101010;--panel:#202020;--glow:#77777722;--glow2:#55555522;--accent:#eeeeee;--accent2:#bdbdbd}
+:root[data-theme=mono] .glass{border-radius:12px;box-shadow:none}
+:root[data-theme=paper] .glass{border-radius:14px;box-shadow:0 4px 18px #62472b0c;background:linear-gradient(145deg,#fffdf8,#eee5d7)}
+:root[data-theme=paper] body{background:radial-gradient(ellipse at 15% 0%,var(--glow),transparent 55%),var(--base)}
+@keyframes studio-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){main{padding:20px;gap:12px}.glass{padding:18px}}
+@media(max-width:700px){main{padding:12px;gap:10px}.glass{padding:14px;border-radius:18px}.rhythm,.focus-card,.ritual-card{min-height:150px}.metric{font-size:34px}.ring{width:112px;height:112px}.ring span{width:94px;height:94px}.water{width:65px;height:95px}nav a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.glass,.water div,button,nav a{animation:none!important;transition:none!important}.glass:hover{transform:none}}
