@@ -1,4 +1,5 @@
 'use client';
+import {useOfflineStatus} from '../cloud/Offline';
 import {useState,useEffect} from 'react';
 import {usePlanner} from '../../hooks/usePlanner';
 import {dateKey} from '../../types/planner';
@@ -6,6 +7,7 @@ type Install=Event&{prompt:()=>Promise<unknown>};
 const storage='dayline.alerts.v1';
 export default function Device(){
   const {state,ready}=usePlanner();
+  const offlineStatus=useOfflineStatus();
   const [install,I]=useState<Install|null>(null);
   const [open,O]=useState(false);
   const [alerts,A]=useState(false);
@@ -13,7 +15,6 @@ export default function Device(){
   useEffect(()=>{
     const listen=(e:Event)=>{e.preventDefault();I(e as Install)};
     window.addEventListener('beforeinstallprompt',listen);
-    if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>M('Unable to start device features.'));
     try{A('Notification' in window&&Notification.permission==='granted'&&localStorage.getItem(storage)==='on')}catch{}
     return ()=>window.removeEventListener('beforeinstallprompt',listen)
   },[]);
@@ -45,8 +46,8 @@ export default function Device(){
     }catch{M('Could not change reminders on this device.')}
   }
   return <div className="device">
-    <button aria-expanded={open} onClick={()=>O(!open)}>Install &amp; alerts</button>
-    {open&&<div className="device-menu">
+    <button aria-expanded={open} onClick={()=>O(!open)}>Device settings</button>
+    {open&&<div className="device-menu"><div role="status" className="offline-readiness">{offlineStatus}</div>
       {install?<button onClick={async()=>{try{await install.prompt()}finally{I(null)}}}>Install Dayline</button>:<p>To install, use your browser’s Install app or Add to Home Screen option if available.</p>}
       <button aria-pressed={alerts} onClick={toggle}>{alerts?'Disable':'Enable'} reminders</button>
       <p>Shows task names on this device at their start time while Dayline is running. Background tabs may delay alerts.</p>

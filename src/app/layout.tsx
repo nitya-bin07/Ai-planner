@@ -1,8 +1,9 @@
+import {Offline} from '../components/cloud/Offline';
 import { PlannerProvider } from '../components/cloud/PlannerProvider';
 import type { Metadata } from 'next';
 import './globals.css';
 import './studio.css';
 export const metadata: Metadata = { title: 'Dayline', icons:{apple:'/icons/180',icon:'/icons/192'}, description: 'Your personal life dashboard' };
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" suppressHydrationWarning><body><PlannerProvider>{children}</PlannerProvider></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><PlannerProvider><Offline/> {children}</PlannerProvider></body></html>;
 }

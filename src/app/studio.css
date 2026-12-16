@@ -154,3 +154,7 @@ aside .sidebar-bottom{display:flex;align-items:center;justify-content:space-betw
 .studio .glass{scroll-margin-top:140px}
 .studio .tools button,.rail button,.arrange button{min-height:40px}
 }
+.offline-readiness{color:var(--accent);font-size:12px;font-weight:600;margin:6px 0}
+.offline-line{margin-left:220px;padding:8px 24px;color:var(--accent);background:var(--panel);font-size:13px}
+.sync-indicator[data-status=offline] .sync-dot{background:var(--accent)}
+@media(max-width:760px){.offline-line{margin-left:0;padding:8px 12px}}

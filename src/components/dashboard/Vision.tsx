@@ -15,7 +15,7 @@ async function thumbnail(file:File){
   if(result.length>40000)throw Error();
   return result;
 }
-export default function Vision(){
+export default function Vision({initialYear}:{initialYear:number}){
   const {state:s,setState:set,ready}=usePlanner();
   const list=s.life?.vision??[];
   const [error,message]=useState('');
@@ -40,7 +40,7 @@ export default function Vision(){
       }catch{message('Choose a smaller JPEG or PNG.')}finally{wait(false)}
     }}>
       <input name="goal" aria-label="Milestone" placeholder="Something to work towards…" maxLength={200} required/>
-      <input name="year" aria-label="Target year" type="number" min="1900" max="9999" defaultValue={new Date().getFullYear()} required/>
+      <input name="year" aria-label="Target year" type="number" min="1900" max="9999" key={ready?"local":"shell"} defaultValue={ready?new Date().getFullYear():initialYear} required/>
       <input name="image" aria-label="Optional photo" type="file" accept="image/jpeg,image/png,image/webp"/>
       <button disabled={!ready||busy}>Pin goal</button>
     </form>:<p>All eight spaces are filled.</p>}
