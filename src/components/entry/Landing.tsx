@@ -34,7 +34,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
   const {existing,email,ready,status}=useEntry();
   const [theme,T]=useState<Theme>('lavender');
   const [intro,I]=useState(false);
-  useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v2'))return;sessionStorage.setItem('dayline-intro-v2','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
+  useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v3'))return;sessionStorage.setItem('dayline-intro-v3','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
   useEffect(()=>{
     if(!auto||!ready)return;
     if(existing||email||location.hash==='#goals'){
