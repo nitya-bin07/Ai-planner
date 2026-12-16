@@ -1,0 +1,11 @@
+'use client';
+import {useEffect,useRef} from 'react';
+const duration=7200;
+export default function Opening({close}:{close:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null),onClose=useRef(close);onClose.current=close;
+ useEffect(()=>{const el=dialog.current;if(!el)return;el.showModal();const previous=document.body.style.overflow;document.body.style.overflow='hidden';const timer=window.setTimeout(()=>onClose.current(),duration);return()=>{window.clearTimeout(timer);document.body.style.overflow=previous;if(el.open)el.close()}},[]);
+ return <dialog ref={dialog} className="opening-dialog" aria-label="Dayline introduction" onCancel={e=>{e.preventDefault();close()}}>
+ <div className="opening-stage"><div className="opening-atmosphere" aria-hidden="true"/><svg className="opening-orbit" viewBox="0 0 600 600" aria-hidden="true"><defs><radialGradient id="opening-glow"><stop stopColor="#ffe6b2" stopOpacity=".16"/><stop offset="1" stopColor="#ffe6b2" stopOpacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="286" fill="url(#opening-glow)"/><g className="opening-rings">{[170,192,205,217,235].map((r,i)=><circle key={r} cx="300" cy="300" r={r} fill="none" stroke="#f7dca6" strokeWidth={i===2?1.4:.55} opacity={i===2?.85:.35} strokeDasharray={i%2?'2 8':undefined}/>)}{Array.from({length:60},(_,i)=>{const a=i*Math.PI/30;return <line key={i} x1={300+Math.cos(a)*223} y1={300+Math.sin(a)*223} x2={300+Math.cos(a)*(i%5===0?231:226)} y2={300+Math.sin(a)*(i%5===0?231:226)} stroke="#ffe6b2" opacity=".65"/>})}</g><g className="opening-dust">{Array.from({length:100},(_,i)=>{const a=i*2.399963,r=150+(i*37)%137;return <circle key={i} cx={300+Math.cos(a)*r} cy={300+Math.sin(a)*r} r={i%9===0?1.8:.7} fill="#ffe9be" opacity={.25+(i%7)*.1}/>})}</g></svg>
+ <div className="opening-copy"><span className="opening-line first">Life is not a race.</span><span className="opening-line second">It is a rhythm.</span><div className="opening-brand"><small>YOUR SPACE. YOUR PACE.</small><strong>✦ <em>dayline.</em></strong><p>Make time for what matters.</p></div></div>
+ <button className="opening-skip" autoFocus onClick={close}>Skip introduction →</button><div className="opening-timeline" aria-hidden="true"><i/></div></div></dialog>
+}

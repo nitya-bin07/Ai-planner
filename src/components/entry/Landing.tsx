@@ -2,6 +2,7 @@
 import {useState,useEffect} from 'react';
 import {Brand,Palette,useEntry,type Theme} from './Shared';
 import Sky from './Sky';
+import Opening from './Opening';
 
 const sample=[['08:00','Morning walk',30],['10:00','Sketch a new idea',45],['14:30','Review class notes',50],['18:00','Call a friend',20]] as const;
 function Preview(){
@@ -32,6 +33,8 @@ function Preview(){
 export default function Landing({auto=false}:{auto?:boolean}){
   const {existing,email,ready,status}=useEntry();
   const [theme,T]=useState<Theme>('lavender');
+  const [intro,I]=useState(false);
+  useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v1'))return;sessionStorage.setItem('dayline-intro-v1','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
   useEffect(()=>{
     if(!auto||!ready)return;
     if(existing||email||location.hash==='#goals'){
@@ -40,7 +43,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
   },[auto,ready,existing,email,status]);
   const start=existing?'/today':email?'/onboarding':'/login';
   return <div className="dl" data-sky={theme}>
-    <Sky/>
+    <Sky/>{intro&&<Opening close={()=>I(false)}/>}
     <div className="dl-top"><Brand/><div className="dl-links"><a href="#preview">Preview</a><a href="#themes">Themes</a><a href="#features">Features</a></div>
       <a className="dl-login" href={email?'/today':'/login'}>{email?'Dashboard':'Sign in'} ↗</a>
     </div>
@@ -49,6 +52,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
       <p>Plan your day, build habits and see your progress<br className="dl-break"/> in one calm space of your own.</p>
       <a className="dl-cta" href={start}>{existing?'Open my planner':'Get started'} <span>→</span></a>
     </div>
+    <div className="opening-replay-wrap"><button className="opening-replay" onClick={()=>I(true)}>↻ Replay introduction</button></div>
     <Preview/>
     <section id="themes" className="dl-section"><small>01 &nbsp; / &nbsp; Appearance</small>
       <h2>Find your <em>colour.</em></h2>
