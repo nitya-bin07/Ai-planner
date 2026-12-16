@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { signIn, signOut } from 'next-auth/react';
+import { signOut } from 'next-auth/react';
 import { usePlanner } from '../../hooks/usePlanner';
 import { snapshotSchema, type Snapshot } from '../../lib/snapshot';
 import Sidebar from '../layout/Sidebar';
@@ -57,7 +57,7 @@ export default function CloudSync() {
       <p role="status">{description}</p>
       {updatedAt && status === 'synced' && <p>Last saved {new Date(updatedAt).toLocaleString()}</p>}
       <div className="cloud-actions">
-        {status === 'signed-out' && <button disabled={signing} onClick={()=>void signIn('google', {redirectTo:'/sync'})}>Continue with Google</button>}
+        {status === 'signed-out' && <button disabled={signing} onClick={()=>location.assign('/login')}>Sign in</button>}
         {email && <button disabled={signing} onClick={()=>void logout()}>Sign out</button>}
         <button className="secondary-button" onClick={refresh}>Check now</button>
       </div>
@@ -81,7 +81,7 @@ export default function CloudSync() {
     </section>
     <section className="glass">
       <h2>Automatic sync</h2>
-      <p>{email ? 'On for this account. Edits are saved automatically, and other devices are checked when you return to the app.' : 'Available after Google sign-in.'}</p>
+      <p>{email ? 'On for this account. Edits are saved automatically, and other devices are checked when you return to the app.' : 'Available after sign-in.'}</p>
       <p>{pending ? 'There are changes waiting to sync.' : 'Manual uploads and restores are no longer required.'}</p>
       {recovery && <button className="secondary-button" onClick={()=>download(recovery,'dayline-recovery.json')}>Download recovery copy</button>}
     </section>

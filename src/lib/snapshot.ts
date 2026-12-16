@@ -28,5 +28,6 @@ export const snapshotSchema = z.object({
   hiddenWidgets: z.array(z.string().max(100)).max(20),
 });
 export const saveSchema = z.object({ revision: z.number().int().min(0).max(2147483646), snapshot: snapshotSchema });
-export const syncSaveSchema = saveSchema.extend({ owner: z.string().startsWith('google:').max(256) });
+export const ownerSchema=z.string().max(256).regex(/^(?:google:[A-Za-z0-9_-]+|email:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/);
+export const syncSaveSchema = saveSchema.extend({owner:ownerSchema});
 export type Snapshot = z.infer<typeof snapshotSchema>;

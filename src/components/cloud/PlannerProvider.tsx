@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
-import { snapshotSchema, type Snapshot } from '../../lib/snapshot';
+import { ownerSchema, snapshotSchema, type Snapshot } from '../../lib/snapshot';
 import { acknowledge, emptySnapshot, freshWorkspace, reconcile, sameSnapshot, type CloudRecord, type Workspace } from '../../lib/sync';
 import type { Planner } from '../../types/planner';
 
@@ -24,7 +24,7 @@ const accountKey = (owner: string) => 'dayline-account-v2:' + owner;
 const recoveryKey = (owner: string | null) => 'dayline-recovery-v2:' + (owner ?? 'guest');
 const cacheKey = (owner: string | null) => owner ? accountKey(owner) : GUEST;
 const draftKey = (owner: string | null) => 'dayline-tab-draft-v2:' + (owner ?? 'guest');
-const validOwner = (value: unknown): value is string => typeof value === 'string' && value.startsWith('google:');
+const validOwner = (value: unknown): value is string => ownerSchema.safeParse(value).success;
 
 function readWorkspace(owner: string | null): Workspace | null {
   try {

@@ -1,6 +1,6 @@
 import { auth, authConfigured } from '../../../auth';
 import { db } from '../../../lib/db';
-import { syncSaveSchema } from '../../../lib/snapshot';
+import { ownerSchema, syncSaveSchema } from '../../../lib/snapshot';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -12,7 +12,7 @@ async function identity() {
   if (!authConfigured || !process.env.DATABASE_URL) return null;
   const session = await auth();
   const user = session?.user;
-  return user?.id?.startsWith('google:') && user.email ? { id: user.id, email: user.email } : null;
+  return user?.id && ownerSchema.safeParse(user.id).success && user.email ? { id: user.id, email: user.email } : null;
 }
 function unavailable() {
   return !authConfigured || !process.env.DATABASE_URL;
@@ -75,7 +75,8 @@ export async function PUT(request: Request) {
     const { owner, revision, snapshot } = parsed.data;
     if (owner !== user.id) return reply({ error: 'Account changed. Refresh before saving.' }, 403);
     const result = await db.$transaction(async tx => {
-      await tx.user.upsert({ where: { id: user.id }, create: { id: user.id, email: user.email }, update: { email: user.email } });
+      const googleEmail=user.id.startsWith("google:")?user.email:null;
+      await tx.user.upsert({ where: { id: user.id }, create: { id: user.id, email: googleEmail }, update: { email: googleEmail } });
       await tx.plannerProfile.upsert({ where: { userId: user.id }, create: { userId: user.id }, update: {} });
       // Compare-and-swap prevents stale devices from silently overwriting a newer backup.
       const changed = await tx.plannerProfile.updateMany({

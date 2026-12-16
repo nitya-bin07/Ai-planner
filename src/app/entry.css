@@ -122,3 +122,23 @@
 .dl-entry .dl-moon{display:none}.dl-first{grid-template-columns:1fr 112px}
 .dl-centered{grid-template-columns:minmax(0,1fr)}
 }
+
+.dl-panel:has(.email-access){padding:28px 32px}
+.dl-panel:has(.email-access) .dl-spark,.dl-panel:has(.email-access) h1 br{display:none}
+.dl-panel:has(.email-access) h1{font-size:38px}
+.dl-panel:has(.email-access) h1 em{margin-left:.2em}
+.dl-panel:has(.email-access)>p{margin:12px 0;font-size:13px}
+.email-divider{display:flex;align-items:center;gap:12px;color:#dcd4f2;font-size:12px;margin:16px 0}
+.email-divider:before,.email-divider:after{content:'';height:1px;flex:1;background:var(--line)}
+.email-access form,.email-modes{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.email-modes{grid-template-columns:1fr 1fr;background:#09061655;border-radius:22px;padding:4px;gap:0}
+.email-access button:not(.dl-cta){background:none;color:#e7def8;padding:8px;border:0;font-size:13px}
+.email-access button[aria-pressed=true]{background:var(--tint);color:var(--night);font-weight:600}
+.email-access label{font-size:13px;text-align:left;color:#f0eafb}
+.email-access input{display:block;color:white;width:100%;font-size:16px;margin-top:4px;background:#09061655;border:1px solid var(--line);padding:10px 14px}
+.email-access .dl-cta{background:var(--sun);min-height:44px;margin-top:5px}
+.email-access .email-text{text-decoration:underline;text-underline-offset:4px}
+.email-access p{font-size:13px;line-height:1.5;margin:10px 0}
+.email-access h2{font-size:28px}
+.email-access p[role=status]{color:var(--sun)}
+@media(max-width:480px){.dl-panel:has(.email-access){padding:22px 16px}.dl-panel:has(.email-access) h1{font-size:32px}.dl-centered:has(.email-access){padding-top:8px}}

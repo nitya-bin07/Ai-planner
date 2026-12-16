@@ -1,4 +1,5 @@
 'use client';
+import EmailAccess from './EmailAccess';
 import {useEffect,useState} from 'react';
 import {signIn} from 'next-auth/react';
 import {dateKey} from '../../types/planner';
@@ -11,17 +12,18 @@ export default function Entry({setup=false}:{setup?:boolean}){
   const [theme,T]=useState<Theme>('lavender'),[name,N]=useState(''),[goal,G]=useState('');
   const [habits,H]=useState<string[]>([]),[task,Q]=useState(''),[time,D]=useState('09:00');
   const [error,E]=useState(''),[busy,B]=useState(false),[callback,C]=useState(false);
+  const [redeeming]=useState(()=>typeof window!=='undefined'&&/^#(signup|reset)=/.test(location.hash));
   useEffect(()=>{
     const params=new URLSearchParams(location.search);
-    if(params.has('error'))E('Google sign-in did not finish. Try again or continue locally.');
-    C(params.has('google'));
+    if(params.has('error'))E('Sign-in did not finish. Try again or continue locally.');
+    C(params.has('google')||params.has('email'));
   },[]);
   useEffect(()=>{
     if(!ready||status==='checking')return;
     if(status==='conflict')location.replace('/sync');
     else if(setup&&existing)location.replace('/today');
-    else if(!setup&&email)location.replace(existing?'/today':'/onboarding');
-  },[ready,setup,status,existing,email]);
+    else if(!setup&&email&&!redeeming)location.replace(existing?'/today':'/onboarding');
+  },[ready,setup,status,existing,email,redeeming]);
   const waiting=!ready||status==='checking';
   async function google(){
     B(true);E('');
@@ -48,6 +50,7 @@ export default function Entry({setup=false}:{setup?:boolean}){
       <button className="dl-cta" disabled={waiting||busy||status==='offline'||!!email} onClick={google}>
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M22.6 12.3q0-1.2-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.8h3.6a10.7 10.7 0 003.3-8.1"/><path fill="#34a853" d="M12 23q4.5 0 7.3-2.6l-3.6-2.8a6.7 6.7 0 01-10-3.5H2v2.8A11 11 0 0012 23"/><path fill="#fbbc05" d="M5.7 14.1a7 7 0 010-4.2V7.1H2a11 11 0 000 9.8z"/><path fill="#ea4335" d="M12 5.3c1.7 0 3.1.6 4.2 1.6l3.2-3.1A11 11 0 002 7.1l3.7 2.8A6.6 6.6 0 0112 5.3"/></svg>
         {busy?'Opening Google…':waiting?'Checking account…':'Continue with Google'}</button>
+      <EmailAccess disabled={waiting||busy||status==='offline'}/>
       <a className="dl-guest" href={existing?'/today':'/onboarding'}>{existing?'Open saved planner':'Continue as guest'} →</a>
       <p className="dl-fine">{status==='offline'?'Reconnect for Google sign-in. ':''}Guest data stays in this browser.</p>
       {error&&<p role="alert">{error}</p>}
