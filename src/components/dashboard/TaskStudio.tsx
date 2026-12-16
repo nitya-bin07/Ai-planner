@@ -14,7 +14,7 @@ export default function TaskStudio({initialDate}:{initialDate:string}){
  const [day,D]=useState(initialDate),[today,T]=useState(initialDate),[theme,A]=useState(false),[filter,F]=useState('All'),[category,C]=useState('All'),[query,Q]=useState(''),[time,H]=useState(''),[repeat,R]=useState(0),[editing,E]=useState<string|null>(null),[calendar,V]=useState(false),[error,X]=useState('');
  useEffect(()=>{const d=dateKey();D(d);T(d)},[]);
  const details=s.life?.taskDetails??[],tasks=s.tasks.filter(t=>t.date===day),done=tasks.filter(t=>t.done).length;
- const categories=Array.from(new Set(details.map(t=>t.category).filter(Boolean))).sort();
+ const categories=Array.from(new Set([...(s.life?.taskCategories??[]),...details.map(t=>t.category).filter(Boolean)])).sort();
  const visible=sortTasks(tasks.filter(t=>(filter==='All'||(filter==='Completed'?t.done:filter==='Pending'?!t.done:detail(t.id,details).priority===filter))&&(category==='All'||detail(t.id,details).category===category)&&t.name.toLowerCase().includes(query.toLowerCase())),details);
  function update(id:string,patch:Partial<Task>,meta?:Partial<Detail>){if(!ready)return;set(p=>{if(!p.tasks.some(t=>t.id===id))return p;const list=p.life?.taskDetails??[];return {...p,tasks:p.tasks.map(t=>t.id===id?{...t,...patch,id}:t),...(meta?{life:{...p.life,taskDetails:[...list.filter(t=>t.id!==id&&p.tasks.some(x=>x.id===t.id)),{...detail(id,list),...meta,id}]}}:{})}})}
  function move(id:string,to:Period){update(id,{date:day,time:periodTime[to]})}
