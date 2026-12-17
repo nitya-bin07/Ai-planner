@@ -5,6 +5,7 @@ import {signIn} from 'next-auth/react';
 import {dateKey} from '../../types/planner';
 import {Brand,Palette,useEntry,type Theme} from './Shared';
 import Sky from './Sky';
+import {InfinityArt} from './PublicArt';
 import {applySetup,goalSuggestions,cleanNames,type StarterGoal} from '../../lib/onboarding';
 const suggestions=['Read 10 pages','Take a walk','Journal','Stretch','Meditate','Practice a skill'];
 
@@ -42,11 +43,12 @@ export default function Entry({setup=false}:{setup?:boolean}){
     if(!skip)setTheme(theme);
     location.replace('/today');
   }
-  return <div className="dl dl-entry" data-sky={theme}><Sky/>
+  return <div className={setup?"dl dl-entry":"dl dl-entry dl-auth-cinema"} data-sky={theme}>{setup&&<Sky/>}
     <div className="dl-top"><Brand/><a href="/welcome">← Back to preview</a></div>
     <div className="dl-centered">
+    {!setup&&<div className="dl-auth-art"><small>DAYLINE / YOUR PERSONAL SPACE</small><InfinityArt/><div><h2>Every day,<br/><em>a new chapter.</em></h2><p>Make space for the person you are becoming.</p></div></div>}
     {!setup?<section className="dl-panel">
-      <div className="dl-spark">✦</div><h1>Your space<br/><em>awaits.</em></h1>
+      <div className="dl-spark">✦</div><small>WELCOME TO DAYLINE</small><h1>Your space<br/><em>awaits.</em></h1>
       <p>Sign in to sync your planner across devices.</p>
       <button className="dl-cta" disabled={waiting||busy||status==='offline'||!!email} onClick={google}>
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M22.6 12.3q0-1.2-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.8h3.6a10.7 10.7 0 003.3-8.1"/><path fill="#34a853" d="M12 23q4.5 0 7.3-2.6l-3.6-2.8a6.7 6.7 0 01-10-3.5H2v2.8A11 11 0 0012 23"/><path fill="#fbbc05" d="M5.7 14.1a7 7 0 010-4.2V7.1H2a11 11 0 000 9.8z"/><path fill="#ea4335" d="M12 5.3c1.7 0 3.1.6 4.2 1.6l3.2-3.1A11 11 0 002 7.1l3.7 2.8A6.6 6.6 0 0112 5.3"/></svg>

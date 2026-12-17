@@ -21,6 +21,7 @@ import './analytics.css';
 import './desktop.css';
 import './motion.css';
 import './responsive.css';
+import './public-cinema.css';
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
 export const metadata: Metadata = { title: 'Dayline', icons:{apple:'/icons/180',icon:'/icons/192'}, description: 'Your personal life dashboard' };
 export default function Layout({ children }: { children: React.ReactNode }) {

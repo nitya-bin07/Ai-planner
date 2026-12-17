@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect} from 'react';
-import {Brand,Palette,useEntry,type Theme} from './Shared';
-import Sky from './Sky';
+import {Brand,useEntry,type Theme} from './Shared';
+import {InfinityArt,ThemeGallery,usePublicMotion} from './PublicArt';
 import Opening from './Opening';
 
 const sample=[['08:00','Morning walk',30],['10:00','Sketch a new idea',45],['14:30','Review class notes',50],['18:00','Call a friend',20]] as const;
@@ -34,6 +34,7 @@ export default function Landing({auto=false}:{auto?:boolean}){
   const {existing,email,ready,status}=useEntry();
   const [theme,T]=useState<Theme>('lavender');
   const [intro,I]=useState(false);
+  const motion=usePublicMotion();
   useEffect(()=>{if(!ready||existing||email||status==='checking'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('dayline-intro-v4'))return;sessionStorage.setItem('dayline-intro-v4','seen');I(true)}catch{/* Storage unavailable: replay remains available. */}},[ready,existing,email,status]);
   useEffect(()=>{
     if(!auto||!ready)return;
@@ -42,25 +43,26 @@ export default function Landing({auto=false}:{auto?:boolean}){
     }
   },[auto,ready,existing,email,status]);
   const start=existing?'/today':email?'/onboarding':'/login';
-  return <div className="dl" data-sky={theme}>
-    <Sky/>{intro&&<Opening close={()=>I(false)} start={start} existing={existing}/>}
+  return <div className="dl dl-cinema" data-sky={theme} ref={motion}>
+    {intro&&<Opening close={()=>I(false)} start={start} existing={existing}/>}
     <div className="dl-top"><Brand/><div className="dl-links"><a href="#preview">Preview</a><a href="#themes">Themes</a><a href="#features">Features</a></div>
       <a className="dl-login" href={email?'/today':'/login'}>{email?'Dashboard':'Sign in'} ↗</a>
     </div>
-    <div className="dl-hero">
-      <h1>Make time for<br/><em>what matters.</em></h1>
+    <div className="dl-hero"><div className="dl-hero-art"><InfinityArt/><span>01 / THE ART OF LIVING</span></div><div className="dl-hero-copy"><small>YOUR LIFE, IN RHYTHM</small>
+      <h1><span>Make time</span><span>for <em>what</em></span><span><em>matters.</em></span></h1>
       <p>Plan your day, build habits and see your progress<br className="dl-break"/> in one calm space of your own.</p>
       <a className="dl-cta" href={start}>{existing?'Open my planner':'Get started'} <span>→</span></a>
+      <a className="dl-scroll-link" href="#preview">Explore the experience ↓</a></div>
     </div>
     <div className="opening-replay-wrap">{existing&&<a className="opening-replay" href="/wheel">Explore life wheel ↗</a>}<button className="opening-replay" onClick={()=>I(true)}>↻ Replay introduction</button></div>
-    <Preview/>
-    <section id="themes" className="dl-section"><small>01 &nbsp; / &nbsp; Appearance</small>
+    <section className="dl-preview-section"><small>02 / THE EVERYDAY</small><h2>A little better, <em>every day.</em></h2><p>Try the live sample. Check off a task, track water, or complete a ritual.</p><Preview/></section>
+    <section id="themes" className="dl-section"><small>03 &nbsp; / &nbsp; Appearance</small>
       <h2>Find your <em>colour.</em></h2>
       <p>Try a palette here. Your saved planner stays the same.</p>
-      <Palette value={theme} change={T}/>
+      <ThemeGallery value={theme} change={T}/><a className="dl-scroll-link" href="#preview">See this atmosphere in the interactive planner ↑</a>
     </section>
     <section id="features" className="dl-features">
-      <div className="dl-copy"><small>02 &nbsp; / &nbsp; Your daily routine</small>
+      <div className="dl-copy"><small>04 &nbsp; / &nbsp; Your daily routine</small>
         <h2>From your desk<br/>to your <em>pocket.</em></h2>
         <p>Block out study time on your laptop. Check off your walk on your phone. Sign in with Google to keep both in sync.</p>
         <p>Prefer to keep it local? Start as a guest and work offline after the first download.</p>
